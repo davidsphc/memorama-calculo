@@ -1,0 +1,354 @@
+.footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Info escolar */
+.schoolInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.school {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.schoolIcon {
+  font-size: 1.4rem;
+}
+
+.schoolName {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.schoolSub {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 2px;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.metaLabel {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.metaVal {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent2);
+  font-weight: 700;
+}
+
+.metaDot {
+  color: var(--border);
+  font-size: 1rem;
+}
+
+/* Botón creadores */
+.creatorBtn {
+  position: relative;
+  background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(6,182,212,0.15));
+  border: 1.5px solid var(--accent);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: box-shadow 0.3s, transform 0.2s;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.creatorBtn:hover {
+  box-shadow: 0 0 24px rgba(124,58,237,0.4), 0 0 48px rgba(6,182,212,0.15);
+  transform: translateY(-2px);
+}
+
+.creatorBtnPulse {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(124,58,237,0.2), transparent 70%);
+  animation: pulse 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.creatorBtnIcon {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(124,58,237,0.8);
+}
+
+.creatorBtnText {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Divider */
+.footerDivider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+/* Credits bar */
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  padding-bottom: 8px;
+}
+
+.creatorChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 3px 10px;
+  color: var(--text);
+  font-size: 0.62rem;
+}
+
+.creatorChipIcon {
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+/* ── Modal Terminal ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,15,0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 20px;
+}
+
+.terminal {
+  background: #0d0d18;
+  border: 1.5px solid #7c3aed;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(124,58,237,0.3), 0 0 120px rgba(6,182,212,0.1);
+}
+
+.termHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #111122;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.termDots {
+  display: flex;
+  gap: 6px;
+}
+
+.termDots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.termTitle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  flex: 1;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.termClose {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+
+.termClose:hover { color: var(--red); }
+
+.termBody {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.termWelcome {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.termDelta {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(124,58,237,0.8);
+  line-height: 1;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 20px rgba(124,58,237,0.8); }
+  50% { text-shadow: 0 0 40px rgba(124,58,237,1), 0 0 60px rgba(6,182,212,0.4); }
+}
+
+.termWelcomeTitle {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent2);
+  letter-spacing: 0.1em;
+}
+
+.termWelcomeSub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.termLog {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #4ade80;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 140px;
+}
+
+.termLine {
+  line-height: 1.6;
+}
+
+.cursor {
+  animation: blink 0.8s step-end infinite;
+  color: #4ade80;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Creadores grid */
+.creatorsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.creatorCard {
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.06));
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.3s;
+}
+
+.creatorCard:hover {
+  border-color: var(--accent);
+}
+
+.creatorIcon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.creatorName {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.creatorRole {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--accent2);
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+.finalMsg {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid #1a1a2e;
+  line-height: 1.6;
+}

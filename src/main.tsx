@@ -1,0 +1,21 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { MathJaxContext } from 'better-react-mathjax'
+import './index.css'
+import App from './App'
+
+const mathJaxConfig = {
+  loader: { load: ['input/tex', 'output/svg'] },
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+  },
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <MathJaxContext config={mathJaxConfig}>
+      <App />
+    </MathJaxContext>
+  </StrictMode>,
+)
